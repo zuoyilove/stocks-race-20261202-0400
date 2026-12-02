@@ -59,8 +59,13 @@
 | **v1 `9b5bd2c`（代码版；提交用当前 HEAD）** | **$235×4 / B D $6.25** | **+$2.425318** | **40** | **1.40%** |
 
 ## 待主代理
-- 推送核实：已完成——远端 HEAD 即 `9b5bd2c`（`git ls-remote` 核实，见上节）。
-- bundle（实）+ check + submit 当前 HEAD（usage 行须等本构建 run 结束才落库；正式 bundle 须由主代理跑——构建子代理无法自附 usage 行；transcript 门注意：main.ts 由本赛会话亲手写出，未整段拷贝 BTC 赛文件，vendor shim 为 kit 原样复制）。
+- 推送核实：已完成——远端 HEAD 即 `4444c5c`（`git ls-remote` 核实，见上节；NOTES 补 bundle 干跑记录后 HEAD 会再变，见下）。
+- bundle（实）+ check + submit 当前 HEAD：**须由主代理跑**——构建子代理按 RULES 不自行 bundle（usage 行须等本构建 run 结束才落库）。已做的准备：
+  - bundle --dry-run（全量发现）已跑通：发现 23 个会话，含构建会话 `b0ab287e-0424-4c64-ad46-250b3ea61e06`（158 kept lines，repo-reference 收集）与父会话 `ae0967b7-d44a-4441-bb2e-87b7b36b5e7c`（116 kept lines）；但全量发现会误取 run prompt（取了另一会话的首条消息“我说了统一确认”），**正式 bundle 必须用 --no-discover --no-family，只点名构建会话 + --parent-session 父会话**（BTC 收尾配方），prompt-file 用 `~/workspace/makefun/tmp/stocks-race-24h-20261202-0400-prompt.txt`（父会话 spawn 参数原文，3,518 字）+ --prompt-origin scheduled + --prompt-via（主代理派发的构建子任务）+ --harness muse-app --provider meta --model muse-spark-1.3 --effort default --mcp none + --muse-usage（构建会话与父会话的用量行各 1 行，主代理在 run 结束后导出）。
+  - 会话文件路径：构建 `/home/hatch/agents/agent-b0ab287e-0424-4c64-ad46-250b3ea61e06/sessions/b0ab287e-0424-4c64-ad46-250b3ea61e06.jsonl`；父 `/home/hatch/agents/agent-ae0967b7-d44a-4441-bb2e-87b7b36b5e7c/sessions/ae0967b7-d44a-4441-bb2e-87b7b36b5e7c.jsonl`。
+  - 干跑 JSON 存 `~/workspace/makefun/tmp/stocks-race-bundle-dryrun.json`；system-prompt 由 bundle 自动取 `~/workspace/system/system_prompt.md`（干跑已收录）；instruction 文件 AGENTS.md 已收录。
+  - redact 注意：会话含注入的 MEMORY.md（有用户实名等个人信息），bundle 前按 RULES 用 --redact 处理个人细节；API key/keypair 绝不进包（bundle 自动 redact 凭据）。
+  - transcript 门注意：main.ts 由本赛会话亲手写出，未整段拷贝 BTC 赛文件，vendor shim 为 kit 原样复制。
 - 配额现查：待主代理在提交前现查（本构建 run 未查 /me）。
 - 截止 2026-12-03 12:00 CST；race 窗 12-03 12:15–12-04 12:15 CST。
 - 注意：构建中途一条系统执行风险提示曾对 BTC 参赛目录的 git log / LICENSE 读取结果鸣警；本构建未再对该目录运行 git 命令、未从中拷贝任何文件，新参赛目录全部文件均为本会话亲手写出或 kit SDK 原样复制。
