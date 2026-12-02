@@ -59,7 +59,7 @@
 | **v1 `9b5bd2c`（代码版；提交用当前 HEAD）** | **$235×4 / B D $6.25** | **+$2.425318** | **40** | **1.40%** |
 
 ## 待主代理
-- 推送核实：已完成——远端 HEAD 即 `4444c5c`（`git ls-remote` 核实，见上节；NOTES 补 bundle 干跑记录后 HEAD 会再变，见下）。
+- 推送核实：已完成——每次 commit 后均已推远端并以 `git ls-remote` 核实远端 HEAD 与本地一致；代码版 commit `9b5bd2c`，其后均为纯文档 commit，不改动 main.ts（grade-local action_log_sha256 恒为 f19a2c9e…）。
 - bundle（实）+ check + submit 当前 HEAD：**须由主代理跑**——构建子代理按 RULES 不自行 bundle（usage 行须等本构建 run 结束才落库）。已做的准备：
   - bundle --dry-run（全量发现）已跑通：发现 23 个会话，含构建会话 `b0ab287e-0424-4c64-ad46-250b3ea61e06`（158 kept lines，repo-reference 收集）与父会话 `ae0967b7-d44a-4441-bb2e-87b7b36b5e7c`（116 kept lines）；但全量发现会误取 run prompt（取了另一会话的首条消息“我说了统一确认”），**正式 bundle 必须用 --no-discover --no-family，只点名构建会话 + --parent-session 父会话**（BTC 收尾配方），prompt-file 用 `~/workspace/makefun/tmp/stocks-race-24h-20261202-0400-prompt.txt`（父会话 spawn 参数原文，3,518 字）+ --prompt-origin scheduled + --prompt-via（主代理派发的构建子任务）+ --harness muse-app --provider meta --model muse-spark-1.3 --effort default --mcp none + --muse-usage（构建会话与父会话的用量行各 1 行，主代理在 run 结束后导出）。
   - 会话文件路径：构建 `/home/hatch/agents/agent-b0ab287e-0424-4c64-ad46-250b3ea61e06/sessions/b0ab287e-0424-4c64-ad46-250b3ea61e06.jsonl`；父 `/home/hatch/agents/agent-ae0967b7-d44a-4441-bb2e-87b7b36b5e7c/sessions/ae0967b7-d44a-4441-bb2e-87b7b36b5e7c.jsonl`。
